@@ -12,6 +12,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<OrderingDbContext>(options =>
     options.UseInMemoryDatabase("ordering"));
 
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<OrderingDbContext>("ordering-db", tags: ["ready"]);
+
 // Serialize enums (e.g. OrderStatus) as strings rather than integers.
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
